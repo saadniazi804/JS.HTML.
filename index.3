@@ -1,0 +1,72 @@
+// ==============================
+// Football Team Selection System
+// ==============================
+
+var players = ["Ali", "Ahmed", "Hamza", "Usman", "Bilal", "Ayan"];
+var fitnessScores = [75, 48, 90, 66, 40, 81];
+
+var selectedPlayers = [];
+var rejectedPlayers = [];
+
+var selectedCount = 0;
+var rejectedCount = 0;
+var totalFitness = 0;
+
+var highestScore = fitnessScores[0];
+var highestPlayer = players[0];
+
+var lowestScore = fitnessScores[0];
+var lowestPlayer = players[0];
+
+console.log("Player Fitness Report");
+console.log("----------------------");
+
+for (var i = 0; i < players.length; i++) {
+
+    console.log(players[i] + " = " + fitnessScores[i]);
+
+    if (fitnessScores[i] >= 60) {
+        console.log(players[i] + " is Selected");
+        selectedPlayers.push(players[i]);
+        selectedCount++;
+    } else {
+        console.log(players[i] + " is Rejected");
+        rejectedPlayers.push(players[i]);
+        rejectedCount++;
+    }
+
+    totalFitness += fitnessScores[i];
+
+    if (fitnessScores[i] > highestScore) {
+        highestScore = fitnessScores[i];
+        highestPlayer = players[i];
+    }
+
+    if (fitnessScores[i] < lowestScore) {
+        lowestScore = fitnessScores[i];
+        lowestPlayer = players[i];
+    }
+}
+
+var averageFitness = Math.round(totalFitness / players.length);
+
+console.log("\nTotal Selected Players: " + selectedCount);
+console.log("Total Rejected Players: " + rejectedCount);
+
+console.log("Selected Players: " + selectedPlayers.join(", "));
+console.log("Rejected Players: " + rejectedPlayers.join(", "));
+
+console.log("Highest Fitness Score: " + highestScore);
+console.log("Player with Highest Score: " + highestPlayer);
+
+console.log("Lowest Fitness Score: " + lowestScore);
+console.log("Player with Lowest Score: " + lowestPlayer);
+
+console.log("Total Fitness Score: " + totalFitness);
+console.log("Average Fitness Score: " + averageFitness);
+
+if (averageFitness >= 70) {
+    console.log("Team is Fit for the Tournament");
+} else {
+    console.log("Team Needs More Training");
+}
